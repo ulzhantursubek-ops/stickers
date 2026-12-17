@@ -52,10 +52,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 (function(){
 function run(){
+  if(!document.getElementById('ozg-noline')){var nl=document.createElement('style');nl.id='ozg-noline';nl.textContent='#wyw-head .line{display:none!important}';document.head.appendChild(nl);}
   var hero=document.getElementById('rec4628251903'),src=document.querySelector('.wyw-logo-img');
   if(!hero||!src||!src.getAttribute('src'))return setTimeout(run,400);
   if(!document.getElementById('ozg-mlogo-css')){var st=document.createElement('style');st.id='ozg-mlogo-css';
-    st.textContent='.ozg-mlogo{position:absolute;left:50%;top:max(16px,env(safe-area-inset-top));transform:translateX(-50%);z-index:20;line-height:0;pointer-events:none;display:none}.ozg-mlogo img{height:40px;width:auto;filter:drop-shadow(0 1px 2px rgba(63,21,33,.22))}.ozg-mlogo.on{display:block}';
+    st.textContent='#wyw-head .line{display:none!important}.ozg-mlogo{position:absolute;left:50%;top:max(16px,env(safe-area-inset-top));transform:translateX(-50%);z-index:20;line-height:0;pointer-events:none;display:none}.ozg-mlogo img{height:40px;width:auto;filter:drop-shadow(0 1px 2px rgba(63,21,33,.22))}.ozg-mlogo.on{display:block}';
     document.head.appendChild(st);}
   var box=hero.querySelector('.ozg-mlogo');
   if(!box){box=document.createElement('div');box.className='ozg-mlogo';var im=document.createElement('img');im.alt='\u00D6zger';im.src=src.getAttribute('src');box.appendChild(im);
