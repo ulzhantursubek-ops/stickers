@@ -63,8 +63,9 @@ function run(){
     if(getComputedStyle(hero).position==='static')hero.style.position='relative';hero.insertBefore(box,hero.firstChild);}
   function upd(){var head=document.getElementById('wyw-head');var hidden=!head||head.offsetWidth===0||getComputedStyle(head).display==='none'||getComputedStyle(head).visibility==='hidden';box.classList.toggle('on',hidden)}
   upd();window.addEventListener('resize',upd);
-  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false),n;
-  while((n=w.nextNode())){var v=n.nodeValue||'';if(/\u00A9\s*\d{4}\s*wear\s*\/\s*your\s*way/i.test(v))n.nodeValue=v.replace(/wear\s*\/\s*your\s*way/i,'\u00D6zger')}
+  var tries=0;(function fixCopy(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false),n,done=false;
+    while((n=w.nextNode())){var v=n.nodeValue||'';if(/wear\s*\/\s*your\s*way/i.test(v)){var p=n.parentNode;if(p&&/\u00A9/.test((p.parentNode||p).textContent||'')){n.nodeValue=v.replace(/wear\s*\/\s*your\s*way/i,'\u00D6zger');done=true}}}
+    if(!done&&++tries<20)setTimeout(fixCopy,500)})();
 }
 if(document.readyState==='complete')run();else window.addEventListener('load',run);
 })();
